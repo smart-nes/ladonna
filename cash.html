@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة الدفع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payment-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .amount-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .amount-label {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .amount-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+
+        .method-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-option:hover {
+            border-color: #4facfe;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .payment-option.selected {
+            border-color: #4facfe;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+        }
+
+        .payment-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-left: 15px;
+            accent-color: #4facfe;
+        }
+
+        .payment-logo {
+            width: 50px;
+            height: 50px;
+            margin-left: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 12px;
+        }
+
+        .fawry-logo {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+
+        .vodafone-logo {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .etisalat-logo {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .payment-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .phone-input-section {
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .phone-input-section.show {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .pay-button {
+            width: 100%;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .pay-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .security-icon {
+            width: 16px;
+            height: 16px;
+            background: #4facfe;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .payment-container {
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .amount-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="header">
+            <h1>إتمام عملية الدفع</h1>
+            <p>اختر وسيلة الدفع المناسبة لك</p>
+        </div>
+
+        <div class="amount-section">
+            <div class="amount-label">المبلغ المطلوب</div>
+            <div class="amount-value">250 جنيه</div>
+            <div style="font-size: 14px; opacity: 0.8;">شامل جميع الرسوم</div>
+        </div>
+
+        <div class="payment-methods">
+            <h3 class="method-title">اختر وسيلة الدفع</h3>
+            
+            <div class="payment-option" onclick="selectPayment('fawry')">
+                <input type="radio" name="payment" value="fawry" id="fawry">
+                <div class="payment-logo fawry-logo">فوري</div>
+                <div class="payment-info">
+                    <div class="payment-name">فوري</div>
+                    <div class="payment-desc">ادفع من خلال كود فوري من أي فرع أو ماكينة ATM</div>
+                </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment('vodafone')">
+                <input type="radio" name="payment" value="vodafone" id="vodafone">
+                <div class="payment-logo vodafone-logo">VF</div>
+                <div class="payment-info">
+                    <div class="payment-name">فودافون كاش</div>
+                    <div class="payment-desc">ادفع مباشرة من محفظة فودافون كاش</div>
+                </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment('etisalat')">
+                <input type="radio" name="payment" value="etisalat" id="etisalat">
+                <div class="payment-logo etisalat-logo">EC</div>
+                <div class="payment-info">
+                    <div class="payment-name">اتصالات كاش</div>
+                    <div class="payment-desc">ادفع من خلال محفظة اتصالات كاش</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="phone-input-section" id="phoneSection">
+            <div class="input-group">
+                <label class="input-label" for="phoneNumber">رقم الهاتف</label>
+                <input type="tel" id="phoneNumber" class="input-field" placeholder="01xxxxxxxxx" maxlength="11">
+            </div>
+        </div>
+
+        <button class="pay-button" id="payButton" onclick="processPayment()" disabled>
+            اختر وسيلة الدفع أولاً
+        </button>
+
+        <div class="security-note">
+            <div class="security-icon">🔒</div>
+            معاملتك آمنة ومحمية - التحويل إلى: 01115238909
+        </div>
+        
+        <div style="text-align: center; margin-top: 15px; padding: 15px; background: rgba(79, 172, 254, 0.1); border-radius: 10px; font-size: 14px; color: #333;">
+            <strong>معلومات التاجر:</strong><br>
+            رقم المحفظة: 01115238909<br>
+            البريد الإلكتروني: hamdydowidar2@gmail.com
+        </div>
+    </div>
+
+    <script>
+        let selectedPayment = null;
+        
+        // Payment configuration
+        const PAYMENT_CONFIG = {
+            merchantWallet: '01115238909',
+            merchantEmail: 'hamdydowidar2@gmail.com',
+            amount: 250,
+            currency: 'EGP'
+        };
+
+        function selectPayment(method) {
+            // Remove previous selection
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            document.querySelector(`[onclick="selectPayment('${method}')"]`).classList.add('selected');
+            document.getElementById(method).checked = true;
+            
+            selectedPayment = method;
+            
+            // Show/hide phone input section
+            const phoneSection = document.getElementById('phoneSection');
+            const payButton = document.getElementById('payButton');
+            
+            if (method === 'vodafone' || method === 'etisalat') {
+                phoneSection.classList.add('show');
+                updateButtonState();
+            } else {
+                phoneSection.classList.remove('show');
+                payButton.disabled = false;
+                payButton.textContent = method === 'fawry' ? 'الحصول على كود فوري' : 'إتمام الدفع';
+            }
+        }
+
+        function updateButtonState() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const payButton = document.getElementById('payButton');
+            
+            if (selectedPayment && (selectedPayment === 'fawry' || phoneNumber.length === 11)) {
+                payButton.disabled = false;
+                if (selectedPayment === 'fawry') {
+                    payButton.textContent = 'الحصول على كود فوري';
+                } else if (selectedPayment === 'vodafone') {
+                    payButton.textContent = 'ادفع بفودافون كاش';
+                } else if (selectedPayment === 'etisalat') {
+                    payButton.textContent = 'ادفع باتصالات كاش';
+                }
+            } else {
+                payButton.disabled = true;
+                payButton.textContent = 'اختر وسيلة الدفع أولاً';
+            }
+        }
+
+        function generateTransactionId() {
+            return 'TXN_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        }
+
+        function logTransaction(transactionData) {
+            // In a real implementation, this would send to your backend
+            console.log('Transaction logged:', transactionData);
+            
+            // Store transaction locally for demo purposes
+            const transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
+            transactions.push(transactionData);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+        }
+
+        function processPayment() {
+            if (!selectedPayment) return;
+            
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const transactionId = generateTransactionId();
+            const timestamp = new Date().toISOString();
+            
+            // Create transaction data
+            const transactionData = {
+                id: transactionId,
+                method: selectedPayment,
+                amount: PAYMENT_CONFIG.amount,
+                currency: PAYMENT_CONFIG.currency,
+                merchantWallet: PAYMENT_CONFIG.merchantWallet,
+                merchantEmail: PAYMENT_CONFIG.merchantEmail,
+                customerPhone: phoneNumber || 'N/A',
+                timestamp: timestamp,
+                status: 'pending'
+            };
+
+            // Simulate loading
+            const payButton = document.getElementById('payButton');
+            payButton.textContent = 'جاري المعالجة...';
+            payButton.disabled = true;
+            
+            let message = '';
+            let instructions = '';
+            
+            switch (selectedPayment) {
+                case 'fawry':
+                    message = `تم إنشاء كود فوري بنجاح!\n\nكود المعاملة: ${transactionId}\nالمبلغ: ${PAYMENT_CONFIG.amount} جنيه\nحساب التاجر: ${PAYMENT_CONFIG.merchantWallet}`;
+                    instructions = '\n\nتعليمات الدفع:\n1. اذهب لأقرب فرع فوري أو ماكينة ATM\n2. اختر "دفع فواتير"\n3. أدخل الكود أعلاه\n4. أكمل عملية الدفع';
+                    break;
+                case 'vodafone':
+                    message = `طلب دفع فودافون كاش\n\nكود المعاملة: ${transactionId}\nمن: ${phoneNumber}\nإلى: ${PAYMENT_CONFIG.merchantWallet}\nالمبلغ: ${PAYMENT_CONFIG.amount} جنيه`;
+                    instructions = '\n\nتعليمات الدفع:\n1. اتصل على *9*${PAYMENT_CONFIG.merchantWallet}*${PAYMENT_CONFIG.amount}#\n2. أدخل PIN الخاص بك\n3. أكد العملية\n\nأو استخدم تطبيق My Vodafone';
+                    break;
+                case 'etisalat':
+                    message = `طلب دفع اتصالات كاش\n\nكود المعاملة: ${transactionId}\nمن: ${phoneNumber}\nإلى: ${PAYMENT_CONFIG.merchantWallet}\nالمبلغ: ${PAYMENT_CONFIG.amount} جنيه`;
+                    instructions = '\n\nتعليمات الدفع:\n1. اتصل على *580*${PAYMENT_CONFIG.merchantWallet}*${PAYMENT_CONFIG.amount}#\n2. أدخل PIN الخاص بك\n3. أكد العملية\n\nأو استخدم تطبيق اتصالات كاش';
+                    break;
+            }
+            
+            setTimeout(() => {
+                // Log transaction
+                logTransaction(transactionData);
+                
+                // Show success message
+                alert(message + instructions);
+                
+                // Update UI
+                payButton.textContent = 'تم إنشاء الطلب ✓';
+                payButton.style.background = 'linear-gradient(135deg, #2ecc71, #27ae60)';
+                
+                // Send notification email (in real implementation)
+                sendNotificationEmail(transactionData);
+                
+            }, 2000);
+        }
+
+        function sendNotificationEmail(transactionData) {
+            // In a real implementation, this would call your backend API
+            console.log('Notification email would be sent to:', PAYMENT_CONFIG.merchantEmail);
+            console.log('Transaction details:', transactionData);
+            
+            // For demo purposes, show notification
+            setTimeout(() => {
+                if (confirm('تم إرسال تفاصيل المعاملة إلى البريد الإلكتروني للتاجر. هل تريد عرض تفاصيل المعاملة؟')) {
+                    showTransactionDetails(transactionData);
+                }
+            }, 1000);
+        }
+
+        function showTransactionDetails(transactionData) {
+            const details = `
+تفاصيل المعاملة:
+━━━━━━━━━━━━━━━━━━
+كود المعاملة: ${transactionData.id}
+وسيلة الدفع: ${getPaymentMethodName(transactionData.method)}
+المبلغ: ${transactionData.amount} ${transactionData.currency}
+حساب التاجر: ${transactionData.merchantWallet}
+البريد الإلكتروني: ${transactionData.merchantEmail}
+رقم العميل: ${transactionData.customerPhone}
+التاريخ والوقت: ${new Date(transactionData.timestamp).toLocaleString('ar-EG')}
+حالة المعاملة: في الانتظار
+━━━━━━━━━━━━━━━━━━
+            `;
+            alert(details);
+        }
+
+        function getPaymentMethodName(method) {
+            const names = {
+                'fawry': 'فوري',
+                'vodafone': 'فودافون كاش',
+                'etisalat': 'اتصالات كاش'
+            };
+            return names[method] || method;
+        }
+
+        // Add event listener for phone input
+        document.getElementById('phoneNumber').addEventListener('input', function(e) {
+            // Only allow numbers
+            this.value = this.value.replace(/[^0-9]/g, '');
+            updateButtonState();
+        });
+
+        // Validate Egyptian phone number format
+        document.getElementById('phoneNumber').addEventListener('blur', function(e) {
+            const phone = this.value;
+            if (phone && !phone.match(/^01[0-9]{9}$/)) {
+                this.style.borderColor = '#e74c3c';
+                alert('يرجى إدخال رقم هاتف صحيح يبدأ بـ 01');
+            } else {
+                this.style.borderColor = '#e1e5e9';
+            }
+        });
+    </script>
+</body>
+</html>
